@@ -1,0 +1,4 @@
+org.springframework.boot.context.config.ConfigDataLocationResolver=\
+org.nt.config.PropertiesResolver
+org.springframework.boot.context.config.ConfigDataLoader=\
+org.nt.config.PropertiesLoader

@@ -1,0 +1,53 @@
+services:
+  secret-provider-db:
+    image: postgres:16-alpine
+    container_name: secret_db_container
+    environment:
+      POSTGRES_USER: secret_admin
+      POSTGRES_PASSWORD: secret_password
+      POSTGRES_DB: secrets_vault
+    ports:
+      - "5433:5432" # Mapped to 5433 on your host to avoid conflict
+    volumes:
+      - secret_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+
+    # DB 2: For the DevSecOps/Config service
+  devsecops-db:
+    image: postgres:16-alpine
+    container_name: devsecops_db_container
+    environment:
+      POSTGRES_USER: devsecops_admin
+      POSTGRES_PASSWORD: devsecops_password
+      POSTGRES_DB: config_db
+    ports:
+      - "5434:5432" # Mapped to 5434 on your host
+    volumes:
+      - devsecops_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin_container
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@jusan.kz
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8080:80"
+    depends_on:
+      - secret-provider-db
+      - devsecops-db
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+
+volumes:
+  secret_data:
+  devsecops_data:

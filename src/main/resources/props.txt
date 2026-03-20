@@ -1,0 +1,6 @@
+db.host=localhost
+db.port=27017
+db.name=test
+db.collection=test
+db.user=lyra_hearthstrings
+db.password=muffinz_power

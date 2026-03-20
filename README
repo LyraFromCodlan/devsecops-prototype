@@ -1,0 +1,13 @@
+This project serves a purpose to simulate the environment of a microservice application that uses external service as a provider for it's database credentials,
+that are either injected in existing application or replace the existing file based on API call.
+Also this apps will demonstrate setup of extracting properties from external back-up file .
+It is not intended to be used as a standalone application.
+
+Service includes:
+- docker-compose to setup the DB environment, where all the credentials are stored and fetched for the apps (includes browser-based pgAdmin4 UI).
+- pre-ApplicationContext build configuration extracting data from external service through API call.
+
+To setup environment:
+- run command in root directory of the project: docker-compose up -d
+- run maven's clean and install goals
+- run startup the application
